@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buzón de Reportes — Humberto Primo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon"   href="hto 3-512.png"
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-flex">
+            <a href="#inicio" class="brand-link" aria-label="Inicio Humberto">
+                <img src="hto 2.jpg" alt="Logo Humberto" class="header-logo">
+            </a>
+
+            <div class="header-right">
+                <div class="social-links" aria-label="Redes sociales">
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                        <span>Facebook</span>
+                    </a>
+                
+        </div>
+    </header>
+
+    <main id="inicio" class="container main-content">
+
+        <nav class="quick-nav" aria-label="Accesos rápidos">
+            <a href="#buzon" class="nav-pill">Cargar Reporte</a>
+            <a href="#atencion" class="nav-pill">Horarios de Atención</a>
+            <a href="#telefonos" class="nav-pill">Guardias y Contactos</a>
+        </nav>
+
+        
+        <section id="buzon" class="card">
+            <h2>Buzón de Reportes</h2>
+            
+
+            <form id="formReclamo" class="form" novalidate>
+                <div class="form-group">
+                    <label for="nombre">Nombre y apellido *</label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Ej. Mariana Sosa">
+                    <small class="field-error" id="err-nombre"></small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dni">DNI (7 u 8 dígitos, sin puntos) *</label>
+                        <input type="text" id="dni" name="dni" inputmode="numeric" maxlength="8" required placeholder="Ej. 38456123">
+                        <small class="field-error" id="err-dni"></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono de contacto *</label>
+                        <input type="tel" id="telefono" name="telefono" inputmode="tel" required placeholder="Ej. 3494481234">
+                        <small class="field-error" id="err-telefono"></small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="categoria">Tipo de reporte *</label>
+                        <select id="categoria" name="categoria" required>
+                            <option value="">Seleccioná una opción...</option>
+                            <option value="Luminaria">Alumbrado público</option>
+                            <option value="Bacheo">Estado de calle</option>
+                            <option value="Desagues">Desagües obsruidos</option>
+                            <option value="Poda">Arbolado / Ramas caídas</option>
+                            <option value="Residuos">Residuos</option>
+                            <option value="Otro">Otro reporte vecinal</option>
+                        </select>
+                        <small class="field-error" id="err-categoria"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ubicacion">Calle y altura o esquina de referencia *</label>
+                        <input type="text" id="ubicacion" name="ubicacion" required placeholder="Ej. San Martín y Rivadavia">
+                        <small class="field-error" id="err-ubicacion"></small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="descripcion">Descripción del problema *</label>
+                    <textarea id="descripcion" name="descripcion" rows="4" required placeholder="Indicá qué ocurre, desde cuándo se nota y cualquier detalle útil para ubicarlo..."></textarea>
+                    <small class="field-error" id="err-descripcion"></small>
+                </div>
+
+                <button type="submit" class="btn-submit" id="btnEnviar">Registrar reporte</button>
+            </form>
+
+            <div id="mensajeExito" class="hidden-msg" role="status" aria-live="polite"></div>
+        </section>
+
+        <section id="atencion" class="card">
+            <h2>Horarios y Días de Atención</h2>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <h3>Atención</h3>
+                    <p><strong>Días:</strong> Lunes a viernes</p>
+                    <p><strong>Horario:</strong> 07:00 a 11:45 hs</p>
+                </div>
+                
+        </section>
+
+        
+        <section id="telefonos" class="card">
+            <h2>Guardia Urbana, Policía y Bomberos</h2>
+
+            <div class="contacts-grid">
+                <div class="contact-box">
+                    <span class="contact-role">Hospital</span>
+                    <h3>Guardia Urbana</h3>
+                   <p class="contact-detail">Número: <strong>3493 404457</strong></p>
+                </div>
+
+                <div class="contact-box">
+                    <span class="contact-role">Seguridad</span>
+                    <h3>Policía</h3>
+                    <p class="contact-detail">Número: <strong>911 / 3493 480002</strong></p>
+                </div>
+
+                <div class="contact-box">
+                    <span class="contact-role">Emergencias</span>
+                    <h3>Bomberos Voluntarios</h3>
+                    <p class="contact-detail">Número: <strong>3493 481135</strong></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>Humberto Primo, Santa Fe • Buzón de Reportes Vecinales</p>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/comunahumbertoprimo/?hl=es" target="_blank">Instagram</a>
+                    <span>•</span>
+                    <a href="https://www.facebook.com/ComunadeHumbertoPrimo/?locale=es_LA" target="_blank">Facebook</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
